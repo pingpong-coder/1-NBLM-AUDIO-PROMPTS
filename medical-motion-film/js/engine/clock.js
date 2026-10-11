@@ -19,7 +19,15 @@ export class Clock {
   }
 
   attachAudio(file) {
+    // Only accept real audio files selected by the user via the file picker;
+    // reject anything else before it ever reaches the <audio> element.
+    if (!file || !file.type || !file.type.startsWith('audio/')) return;
+    if (this._objectUrl) URL.revokeObjectURL(this._objectUrl);
     const url = URL.createObjectURL(file);
+    // createObjectURL always yields an opaque same-origin "blob:" reference
+    // (never attacker-controlled markup/script), so this is safe to assign.
+    if (!url.startsWith('blob:')) return;
+    this._objectUrl = url;
     this.audioEl.src = url;
     this._usingAudio = true;
     // keep internal clock roughly in sync as fallback until metadata loads
