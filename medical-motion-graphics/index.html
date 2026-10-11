@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>الفيلم التعليمي الطبي — رعاية ما بعد استئصال الزائدة الدودية</title>
+<meta name="description" content="Hybrid Whiteboard + Premium Medical Motion Graphics film, fully data-driven from the original clinical dialogue, timestamp-synced." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <h1>فيلم الرعاية التمريضية — اليوم الثالث بعد استئصال الزائدة الدودية</h1>
+    <p class="app-subtitle">Hybrid Whiteboard + Premium Medical Motion Graphics — مبني بالكامل على نص الحوار الأصلي ومتزامن مع التوقيتات</p>
+  </header>
+
+  <main class="stage-wrap">
+    <div id="stage" class="stage">
+      <svg id="svg-stage" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <radialGradient id="paperGrad" cx="50%" cy="40%" r="75%">
+            <stop offset="0%" stop-color="#fffdf6"/>
+            <stop offset="100%" stop-color="#f3ead6"/>
+          </radialGradient>
+        </defs>
+        <rect id="paper-bg" x="0" y="0" width="1600" height="900" fill="url(#paperGrad)"/>
+        <g id="camera-layer">
+          <g id="environment-layer"></g>
+          <g id="characters-layer"></g>
+        </g>
+      </svg>
+
+      <div id="hud-layer" class="hud-layer">
+        <div id="hud-primary" class="hud-slot hud-slot-primary"></div>
+        <div id="hud-secondary" class="hud-slot hud-slot-secondary"></div>
+        <div class="scene-label" id="scene-label"></div>
+        <div class="subtitle-bar"><p id="subtitle" class="subtitle"></p></div>
+      </div>
+    </div>
+
+    <div id="timeline-editor" class="timeline-editor"></div>
+
+    <div class="controls">
+      <button id="btn-play" class="btn btn-primary" aria-label="تشغيل">▶ تشغيل</button>
+      <button id="btn-restart" class="btn" aria-label="إعادة">⟲ إعادة</button>
+      <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+      <span id="time-label" class="time-label">00:00 / 06:21</span>
+
+      <label class="btn btn-file">
+        🎙 تحميل الصوت الأصلي
+        <input type="file" id="audio-input" accept="audio/*" hidden />
+      </label>
+
+      <select id="speed-select" class="btn" aria-label="سرعة التشغيل">
+        <option value="0.5">0.5x</option>
+        <option value="1" selected>1x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+      </select>
+
+      <button id="btn-captions" class="btn" aria-pressed="true">💬 الترجمة</button>
+      <button id="btn-fullscreen" class="btn">⤢ ملء الشاشة</button>
+      <button id="btn-export" class="btn btn-export">⬇ تصدير WebM</button>
+    </div>
+    <p class="export-note">لتصدير ملف HTML واحد مستقل بالكامل شغّلي: <code>node tools/build-single-file.js</code> (انظري README).</p>
+  </main>
+</div>
+
+<!-- GSAP (Motion Engine) — vendored locally (vendor/) so the film runs fully offline, no CDN required -->
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/MotionPathPlugin.min.js"></script>
+<script>
+  if (window.gsap && window.MotionPathPlugin) { gsap.registerPlugin(MotionPathPlugin); }
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

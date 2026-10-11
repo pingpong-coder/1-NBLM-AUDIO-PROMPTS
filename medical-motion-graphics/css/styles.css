@@ -1,0 +1,244 @@
+/* =========================================================================
+   Medical Motion Graphics Film — Stylesheet
+   Palette: Medical Blue #2ea7b0, White #ffffff, Soft Gray #eef2f3,
+            Light Cyan #bfe3ee, Emerald Green #6fcf97,
+            Accent Orange #ff8a3d, Warning Red #e05a5a
+   Typography: Tajawal (Arabic, modern, minimal, highly readable)
+   ========================================================================= */
+
+:root {
+  --medical-blue: #2ea7b0;
+  --medical-blue-dark: #1d7d85;
+  --white: #ffffff;
+  --soft-gray: #eef2f3;
+  --light-cyan: #bfe3ee;
+  --emerald: #6fcf97;
+  --accent-orange: #ff8a3d;
+  --warning-red: #e05a5a;
+  --ink: #1d2b33;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --shadow-soft: 0 10px 30px rgba(29, 43, 51, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(160deg, #0f2027, #1d3b40 60%, #0f2027);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.app { max-width: 1240px; margin: 0 auto; padding: 24px 20px 60px; }
+
+.app-header { text-align: center; color: var(--white); margin-bottom: 18px; }
+.app-header h1 { font-size: clamp(20px, 2.6vw, 30px); margin: 0 0 6px; font-weight: 900; }
+.app-subtitle { margin: 0; opacity: 0.8; font-size: 14px; }
+
+.stage-wrap { display: flex; flex-direction: column; gap: 14px; }
+
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #fffdf6;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+#svg-stage { width: 100%; height: 100%; display: block; }
+
+.hud-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px;
+}
+
+.scene-label {
+  align-self: flex-start;
+  background: rgba(29, 43, 51, 0.72);
+  color: var(--white);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
+.hud-slot { align-self: flex-end; max-width: 340px; min-height: 10px; }
+.hud-slot-primary { margin-bottom: 8px; }
+.hud-slot-secondary { margin-bottom: 8px; }
+
+.hud-card {
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(46, 167, 176, 0.25);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(6px);
+}
+.hud-card h4 { margin: 0 0 8px; font-size: 15px; color: var(--medical-blue-dark); font-weight: 700; }
+.hud-row { font-size: 13.5px; margin: 4px 0; }
+.hud-row.small { font-size: 12px; opacity: 0.75; }
+.hud-sub { font-size: 12px; opacity: 0.7; margin: 6px 0 0; }
+
+.hud-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.hud-list-item { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+.hud-tick {
+  width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center;
+  justify-content: center; font-size: 11px; background: var(--soft-gray); color: transparent;
+  border: 1.5px solid #c7d2d4; flex-shrink: 0;
+}
+.hud-tick.is-checked { background: var(--emerald); color: var(--white); border-color: var(--emerald); }
+
+.pulse-badge {
+  background: var(--accent-orange); color: var(--white); padding: 6px 14px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; box-shadow: 0 0 0 0 rgba(255,138,61,0.6);
+  animation: pulseGlow 1.6s ease-out infinite;
+}
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0 0 rgba(255,138,61,0.55); }
+  100% { box-shadow: 0 0 0 16px rgba(255,138,61,0); }
+}
+
+.trigger-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.trigger-chip { background: var(--soft-gray); border-radius: 999px; padding: 4px 10px; font-size: 12.5px; }
+
+.pain-scale-track {
+  position: relative; height: 10px; border-radius: 999px; background: var(--soft-gray); margin: 10px 0 6px; overflow: visible;
+}
+.pain-scale-fill { position: absolute; inset: 0; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--emerald), var(--accent-orange), var(--warning-red)); }
+.pain-scale-marker {
+  position: absolute; top: -14px; left: 0%; transform: translateX(-50%);
+  width: 30px; height: 30px; border-radius: 50%; background: var(--white); border: 3px solid var(--medical-blue);
+  display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; color: var(--medical-blue-dark);
+}
+.pain-scale-faces { display: flex; justify-content: space-between; font-size: 16px; margin-top: 4px; }
+
+.symptom-line, .summary-line { position: relative; height: 4px; background: var(--soft-gray); border-radius: 4px; margin: 8px 0 10px; }
+.symptom-progress, .summary-progress { position: absolute; inset: 0; width: 0%; background: var(--medical-blue); border-radius: 4px; }
+
+.vitals-steps { display: flex; flex-direction: column; gap: 10px; }
+.vital-step { display: flex; align-items: center; gap: 10px; background: var(--soft-gray); border-radius: var(--radius-md); padding: 8px 10px; }
+.vital-icon svg { width: 40px; height: 40px; }
+.vital-reading { font-weight: 900; font-size: 15px; min-width: 70px; }
+.vital-status { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; }
+.status-normal { background: rgba(111,207,151,0.25); color: #1e7a46; }
+.status-slightly-high { background: rgba(255,138,61,0.22); color: #a85a1e; }
+.vital-note { font-size: 11px; opacity: 0.7; }
+
+.monitor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-weight: 800; font-size: 14px; }
+
+.warning-grid, .infection-icons { display: flex; flex-wrap: wrap; gap: 8px; }
+.warning-chip, .infection-chip {
+  display: flex; align-items: center; gap: 6px; background: rgba(224,90,90,0.12);
+  border: 1px solid rgba(224,90,90,0.35); border-radius: 999px; padding: 5px 10px; font-size: 12.5px;
+}
+.icon-warning { width: 16px; height: 16px; }
+.hud-warning.level-watch .warning-chip { background: rgba(255,138,61,0.14); border-color: rgba(255,138,61,0.4); }
+
+.drain-panel { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+.icon-drain { width: 40px; height: 54px; }
+.drain-stats { font-size: 12px; display: flex; flex-direction: column; gap: 2px; }
+
+.wound-hint { font-size: 13px; color: var(--warning-red); font-weight: 700; }
+.wound-location { font-size: 12px; opacity: 0.75; margin-bottom: 8px; }
+.wound-cross-section { display: flex; flex-direction: column; gap: 4px; }
+.wound-layer {
+  padding: 6px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 700; color: var(--white);
+}
+.layer-skin { background: #e8b48c; color: #4a2c16; }
+.layer-sutures { background: #5d6b73; }
+.layer-redness { background: var(--warning-red); }
+.layer-exudate { background: #b98f7a; }
+
+.progress-track { height: 8px; border-radius: 999px; background: var(--soft-gray); margin-top: 8px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: var(--medical-blue); border-radius: 999px; }
+
+.medicine-cards { display: flex; flex-direction: column; gap: 8px; }
+.medicine-card { background: var(--soft-gray); border-radius: var(--radius-md); padding: 8px 10px; border-inline-start: 4px solid var(--medical-blue); }
+.medicine-card.type-analgesic { border-inline-start-color: var(--accent-orange); }
+.medicine-card.type-gastro-protective { border-inline-start-color: var(--emerald); }
+.medicine-name { font-weight: 800; font-size: 14px; }
+.medicine-dose { font-size: 12.5px; opacity: 0.85; }
+.medicine-note { font-size: 11.5px; opacity: 0.7; margin-top: 2px; }
+.bacteria-anim { display: flex; gap: 6px; margin-top: 8px; }
+.bact { width: 12px; height: 12px; border-radius: 40% 60% 60% 40%; background: var(--warning-red); display: inline-block; }
+
+.splint-anim { position: relative; height: 60px; margin: 8px 0; }
+.splint-pillow { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: 70px; height: 40px; background: var(--light-cyan); border-radius: 16px; }
+.splint-arm { position: absolute; top: 24px; width: 30px; height: 10px; background: #e8b48c; border-radius: 6px; }
+.splint-arm.left { left: 20%; } .splint-arm.right { right: 20%; }
+
+.lungs-anim svg, .icon-lungs { width: 90px; height: 70px; }
+.lungs-anim.small svg { width: 50px; height: 40px; }
+.breath-phases { font-size: 12.5px; margin-top: 6px; line-height: 1.8; }
+
+.ambulation-steps { display: flex; flex-direction: column; gap: 6px; }
+.ambulation-step { font-size: 13px; background: var(--soft-gray); border-radius: 8px; padding: 5px 10px; }
+.amb-arrow { color: var(--medical-blue); font-weight: 900; margin-inline-end: 6px; }
+
+.bell-anim svg { width: 48px; height: 48px; }
+
+.handwash-anim { position: relative; height: 50px; }
+.hw-hand { position: absolute; left: 10px; top: 10px; width: 40px; height: 24px; background: #e8b48c; border-radius: 50% 50% 40% 40%; }
+.hw-bubble { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: rgba(191,227,238,0.9); animation: bubbleUp 2.4s ease-in-out infinite; }
+.hw-bubble.b1 { left: 60px; top: 30px; animation-delay: 0s; }
+.hw-bubble.b2 { left: 78px; top: 20px; animation-delay: 0.4s; }
+.hw-bubble.b3 { left: 95px; top: 28px; animation-delay: 0.8s; }
+@keyframes bubbleUp { 0% { transform: translateY(0); opacity: 0.9; } 100% { transform: translateY(-30px); opacity: 0; } }
+
+.file-row { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; margin-bottom: 6px; }
+.file-label { opacity: 0.7; } .file-value { font-weight: 800; }
+.file-check { font-size: 12px; color: #1e7a46; font-weight: 700; }
+
+/* ---- Timeline editor ---------------------------------------------------- */
+.timeline-editor { width: 100%; }
+.editor-track {
+  position: relative; height: 46px; background: rgba(255,255,255,0.08); border-radius: 10px; cursor: pointer; overflow: hidden;
+}
+.editor-block { position: absolute; top: 4px; bottom: 4px; border-radius: 4px; opacity: 0.88; transition: opacity 0.15s; }
+.editor-block:hover { opacity: 1; outline: 2px solid var(--white); }
+.editor-intro { background: repeating-linear-gradient(45deg, #9aa7b0, #9aa7b0 6px, #7f8d96 6px, #7f8d96 12px); }
+.editor-playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--white); box-shadow: 0 0 8px rgba(255,255,255,0.8); pointer-events: none; }
+
+/* ---- Controls ------------------------------------------------------------ */
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--white); }
+.btn {
+  background: rgba(255,255,255,0.1); color: var(--white); border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 999px; padding: 8px 16px; font-size: 13.5px; font-family: inherit; cursor: pointer; transition: background 0.2s;
+}
+.btn:hover { background: rgba(255,255,255,0.22); }
+.btn-primary { background: var(--medical-blue); border-color: var(--medical-blue); font-weight: 800; }
+.btn-primary:hover { background: var(--medical-blue-dark); }
+.btn-export { background: var(--accent-orange); border-color: var(--accent-orange); font-weight: 800; }
+.btn-file { position: relative; }
+select.btn { appearance: none; }
+
+.progress-bar { flex: 1; min-width: 140px; height: 8px; background: rgba(255,255,255,0.15); border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: var(--medical-blue); }
+.time-label { font-size: 12.5px; opacity: 0.85; min-width: 110px; text-align: center; }
+
+.subtitle-bar { align-self: center; width: 100%; text-align: center; }
+.subtitle {
+  display: inline-block; pointer-events: auto; background: rgba(13, 24, 28, 0.82); color: var(--white);
+  padding: 10px 22px; border-radius: 14px; font-size: clamp(14px, 1.8vw, 19px); font-weight: 500; max-width: 90%;
+  line-height: 1.5;
+}
+.subtitle[data-speaker="patient"] { background: rgba(46, 167, 176, 0.88); }
+
+.export-note { color: rgba(255,255,255,0.65); font-size: 12px; text-align: center; margin: 2px 0 0; }
+.export-note code { background: rgba(255,255,255,0.12); padding: 2px 6px; border-radius: 4px; }
+
+@media (max-width: 720px) {
+  .hud-slot { max-width: 76%; }
+  .controls { justify-content: center; }
+}
