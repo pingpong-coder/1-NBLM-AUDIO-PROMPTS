@@ -1,0 +1,27 @@
+/* =========================================================================
+   CHARACTERS — nurse & patient vector rigs (pure SVG, animated via GSAP)
+   ========================================================================= */
+
+.char-nurse .scrub-top{ fill:#4FA8C9; }
+.char-nurse .scrub-bottom{ fill:#3B8CAA; }
+.char-nurse .skin{ fill:#E7B38A; }
+.char-nurse .hair{ fill:#2B1B12; }
+.char-nurse .badge{ fill:#fff; stroke:var(--color-medical-blue); stroke-width:2; }
+.char-nurse .stethoscope{ fill:none; stroke:#2B2B2B; stroke-width:5; stroke-linecap:round; }
+.char-nurse .shoe{ fill:#fff; stroke:#C9D3D8; stroke-width:2; }
+
+.char-patient .gown{ fill:#F3EDE4; }
+.char-patient .skin{ fill:#EFC9A6; }
+.char-patient .hair{ fill:#3B2A1E; }
+.char-patient .blanket{ fill:#CFE3EC; }
+.char-patient .pillow{ fill:#fff; stroke:#E1E6EA; stroke-width:2; }
+
+.bed-frame{ fill:#D7DEE3; }
+.bed-rail{ fill:none; stroke:#B7C2C9; stroke-width:4; }
+
+.eye{ transform-origin: center; }
+.eye-lid{ transform-origin: center; }
+
+.gsap-origin-head{ transform-box: fill-box; transform-origin: 50% 100%; }
+.gsap-origin-hand{ transform-box: fill-box; transform-origin: 0% 0%; }
+.gsap-origin-chest{ transform-box: fill-box; transform-origin: 50% 50%; }

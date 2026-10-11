@@ -1,0 +1,122 @@
+/* =========================================================================
+   STAGE / CAMERA / LAYERS
+   ========================================================================= */
+
+.stage{
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #000;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  max-height: calc(100vh - 78px);
+}
+
+.camera-rig{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.layer{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.whiteboard-layer{ z-index: 10; background: var(--paper-ivory); transition: opacity .6s ease; }
+.world-layer{ z-index: 5; opacity: 0; }
+.graphics-layer{ z-index: 20; pointer-events: none; overflow: visible; }
+.transition-layer{ z-index: 35; pointer-events: none; overflow: visible; }
+
+/* Whiteboard paper texture */
+.whiteboard-layer .paper-bg{ fill: var(--paper-ivory); }
+.whiteboard-layer .paper-vignette{ fill: url(#paperVignette); }
+
+.sketch-path{
+  fill: none;
+  stroke: var(--ink-pen);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sketch-fill{
+  stroke: none;
+}
+
+.drawing-hand{
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.25));
+}
+
+/* World (premium motion graphics) scene dressing */
+.room-bg{ fill: var(--color-soft-gray); }
+.room-wall-accent{ fill: var(--color-light-cyan); opacity:.45; }
+.room-floor{ fill: #DCE6EA; }
+.room-window-sky{ fill: #CDEFF6; }
+
+.scene-slate{
+  position: absolute;
+  top: 18px;
+  inset-inline-start: 18px;
+  z-index: 40;
+  padding: 8px 18px;
+  background: rgba(8,20,30,.55);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 999px;
+  color: #EAF6FA;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .4s ease, transform .4s ease;
+}
+.scene-slate.visible{ opacity: 1; transform: translateY(0); }
+
+/* Captions */
+.captions{
+  position: absolute;
+  bottom: 24px;
+  inset-inline: 6%;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  pointer-events: none;
+}
+.captions-speaker{
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-light-cyan);
+  background: rgba(8,20,30,.55);
+  padding: 2px 14px;
+  border-radius: 999px;
+  letter-spacing: .3px;
+}
+.captions-text{
+  font-size: clamp(18px, 2.4vw, 30px);
+  font-weight: 700;
+  color: #fff;
+  background: rgba(8,20,30,.62);
+  padding: 10px 24px;
+  border-radius: var(--radius-md);
+  line-height: 1.5;
+  max-width: 100%;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Transition helpers */
+.mask-reveal-circle{
+  fill: #000;
+}

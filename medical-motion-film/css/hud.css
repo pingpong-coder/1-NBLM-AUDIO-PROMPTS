@@ -1,0 +1,124 @@
+/* =========================================================================
+   HUD — Medical broadcast-style overlay components
+   (Vitals Monitor, Pain Scale, Medication Cards, Checklist, Patient File,
+    Warning Icons, Progress Timeline)
+   ========================================================================= */
+
+.hud-overlay{
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  font-family: var(--font-ar);
+}
+
+.hud-card{
+  position: absolute;
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(11,111,168,.18);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 14px 16px;
+  color: var(--ink-900);
+  opacity: 0;
+  transform: translateY(14px) scale(.96);
+  transition: opacity .45s cubic-bezier(.2,.8,.2,1), transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.hud-card.visible{ opacity: 1; transform: translateY(0) scale(1); }
+
+.hud-card h4{
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-medical-blue-dark);
+  display:flex; align-items:center; gap:6px;
+  margin-bottom: 8px;
+}
+.hud-card h4 .dot{ width:8px; height:8px; border-radius:50%; background: var(--color-emerald); box-shadow: 0 0 0 3px rgba(21,166,120,.2); }
+
+/* ---- Patient File ---- */
+#hud-patientFile{ top: 90px; inset-inline-end: 24px; width: 230px; }
+.file-row{ display:flex; justify-content:space-between; font-size:13px; padding:3px 0; border-bottom:1px dashed var(--color-soft-gray-dark); color: var(--ink-700); }
+.file-row b{ color: var(--ink-900); }
+.file-row.match .val{ color: var(--color-emerald); font-weight:800; }
+.file-row.highlight .val{ background: var(--color-light-cyan); padding:0 4px; border-radius:4px; }
+
+/* ---- Vitals Monitor ---- */
+#hud-vitalsMonitor{
+  top: 90px; inset-inline-start: 24px; width: 260px;
+  background: rgba(10,25,36,.86); color:#EAF6FA; border-color: rgba(255,255,255,.12);
+}
+#hud-vitalsMonitor h4{ color:#9FE8FF; }
+.vital-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.vital-item{ background: rgba(255,255,255,.06); border-radius:8px; padding:8px 10px; text-align:center; }
+.vital-label{ font-size:11px; opacity:.75; letter-spacing:.4px; }
+.vital-value{ font-size:22px; font-weight:800; font-variant-numeric: tabular-nums; }
+.vital-value.flag{ color: var(--color-warning-red); }
+.vital-unit{ font-size:10px; opacity:.6; }
+.vital-wave{ width:100%; height:26px; margin-top:4px; }
+.vital-wave path{ fill:none; stroke:#4FE3C1; stroke-width:2; }
+
+/* ---- Pain Scale ---- */
+#hud-painScale{
+  bottom: 110px; inset-inline-start: 50%; transform: translateX(50%) translateY(14px) scale(.96);
+  width: 420px; text-align:center;
+}
+#hud-painScale.visible{ transform: translateX(50%) translateY(0) scale(1); }
+.pain-scale-bar{ position:relative; height:14px; border-radius:999px; margin:10px 0 6px;
+  background: linear-gradient(90deg, var(--color-emerald) 0%, #F7D154 45%, var(--color-orange) 72%, var(--color-warning-red) 100%); }
+.pain-scale-marker{
+  position:absolute; top:50%; inset-inline-start:0%;
+  width:26px; height:26px; margin-inline-start:-13px; margin-top:-13px;
+  background:#fff; border:4px solid var(--ink-900); border-radius:50%;
+  transition: inset-inline-start .9s cubic-bezier(.2,.8,.2,1);
+  box-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+.pain-scale-labels{ display:flex; justify-content:space-between; font-size:11px; color:var(--ink-500); }
+.pain-scale-value{ font-size:34px; font-weight:800; color: var(--ink-900); }
+
+/* ---- Medication Panel / Cards ---- */
+#hud-medicationPanel{ bottom: 110px; inset-inline-end: 24px; width: 300px; }
+.med-card{
+  display:flex; align-items:center; gap:10px;
+  background: var(--color-soft-gray); border-radius: var(--radius-sm);
+  padding: 8px 10px; margin-bottom:8px;
+  border-inline-start: 5px solid var(--color-medical-blue);
+  opacity:0; transform: translateX(14px) rotateY(-10deg);
+  transition: opacity .5s ease, transform .5s ease;
+}
+[dir="rtl"] .med-card{ transform: translateX(-14px) rotateY(10deg); }
+.med-card.visible{ opacity:1; transform:none; }
+.med-card .icon{ width:34px; height:34px; flex:0 0 auto; }
+.med-card .info b{ display:block; font-size:13px; color:var(--ink-900); }
+.med-card .info span{ font-size:11px; color:var(--ink-500); }
+
+/* ---- Checklist ---- */
+#hud-checklist{ top: 90px; inset-inline-start: 50%; transform: translateX(-50%) translateY(14px) scale(.96); width: 340px; }
+#hud-checklist.visible{ transform: translateX(-50%) translateY(0) scale(1); }
+.checklist-item{ display:flex; align-items:center; gap:8px; font-size:13px; padding:4px 0; color: var(--ink-500); }
+.checklist-item .box{ width:16px; height:16px; border-radius:4px; border:2px solid var(--color-soft-gray-dark); flex:0 0 auto; position:relative; }
+.checklist-item.done{ color: var(--ink-900); font-weight:700; }
+.checklist-item.done .box{ background: var(--color-emerald); border-color: var(--color-emerald); }
+.checklist-item.done .box::after{ content:'✓'; position:absolute; inset:0; color:#fff; font-size:11px; display:flex; align-items:center; justify-content:center; }
+.checklist-item.warn .box{ border-color: var(--color-warning-red); }
+.checklist-item.warn{ color: var(--color-warning-red); }
+
+/* ---- Warning / Progress ---- */
+.warning-chip{
+  display:inline-flex; align-items:center; gap:6px;
+  background: rgba(226,75,65,.1); color: var(--color-warning-red);
+  border: 1px solid rgba(226,75,65,.35); border-radius: 999px;
+  padding: 4px 10px; font-size: 12px; font-weight:700; margin: 3px;
+}
+
+.progress-indicator{
+  position:absolute; bottom: 86px; inset-inline:24px;
+  height:4px; border-radius:4px; background: rgba(255,255,255,.18);
+  z-index: 55;
+}
+.progress-indicator-fill{ height:100%; border-radius:4px; background: linear-gradient(90deg, var(--color-medical-blue), var(--color-emerald)); width:0%; }
+
+@media (max-width: 760px){
+  #hud-vitalsMonitor, #hud-patientFile, #hud-medicationPanel, #hud-checklist{ width: 44vw; font-size: 12px; }
+  .vital-value{ font-size:16px; }
+}
